@@ -10,7 +10,9 @@
 **3. Deploy Apex Classes:**
 >     sfdx force:source:deploy -p force-app/main/default/classes
 
-**4. Deploy LWC Components:**
+**4. Modify and Deploy LWC Components:**
+- Before deploying you will want to change the `developerName` value in the scheduledMainteanceComponent.js file to the developer name of the app you want to default users to. Located on line 136.
+- Then you will also want to change the button `label` in the scheduledMaintenanecComponent.html file so that apps name. Located on line 61.
 >     sfdx force:source:deploy -p force-app/main/default/lwc
 
 **5. Deploy Custom Objects and Fields:**
