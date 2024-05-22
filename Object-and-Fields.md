@@ -1,5 +1,3 @@
-# Fields in Scheduled_Maintenance__c Object
-
 The component relies on the following fields from the `Scheduled_Maintenance__c` object:
 
 - **Start_Date_Time__c** (DateTime): Start date and time of the maintenance.
