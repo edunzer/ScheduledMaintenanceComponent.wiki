@@ -1,5 +1,3 @@
-# Scheduled Maintenance Component Template
-
 ## Overview
 The HTML template for the `ScheduledMaintenanceComponent` is responsible for the visual representation of scheduled maintenance alerts within a Salesforce application. It uses Lightning Web Components (LWC) to render modals, accordions, and badges based on the state managed in the JavaScript code.
 
