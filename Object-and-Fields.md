@@ -11,4 +11,4 @@ The component relies on the following fields from the `Scheduled_Maintenance__c`
 - **Applicable_Apps__c** (Multi-select Picklist: e.g., System, CRM, SMS, PSA, SVC): Applications affected by the maintenance.
 - **Status__c** (Picklist: e.g., Scheduled, Draft, Complete, Cancelled): Status of the maintenance; only 'Scheduled' records are active for alerts.
 
-![Maintenance Records Example](./img/Screenshot%202024-05-21%20162544.png)
+![Maintenance Record Example](https://github.com/edunzer/ScheduledMaintenanceComponent/blob/main/img/Screenshot%202024-05-21%20162544.png)
