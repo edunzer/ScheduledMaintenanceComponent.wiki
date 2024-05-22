@@ -1,5 +1,3 @@
-# Installation
-
 ## To install the ScheduledMaintenanceComponent into a developer org, follow these steps:
 
 **1. Clone the Repository:**
