@@ -24,13 +24,18 @@
 
 **8. Assign Permission Sets:**
 - Navigate to Setup > Permission Sets
-- Find `Object - Scheduled Maintenance - Level 1` and assign that permission to every user you want to see the alert. 
+- Find `Object - Scheduled Maintenance - Level 1` and assign that permission to every user you want to see the alert.
+- Find `Object - Scheduled Maintenance - Level 6` and assign to any admin or user you want to have control over this components record based functionality. 
 
 **9. Add the Component to a Lightning Page:**
-- Navigate to Setup > Lightning App Builder.
-- Create a new Lightning page or edit an existing one.
-- Drag and drop the ScheduledMaintenanceComponent onto the page.
-- Save and activate the page.
+- Navigate to an existing lighting page or create a new one.
+- Drag and drop the `ScheduledMaintenanceComponent` onto the page.
+- Add an App context value if applicable to the lighting page. 
+- Save the page.
 
+**10. Change Applicable Apps values:**
+- Navigate to Setup > Objects > Scheduled Maintenance
+- Go to Fields and select Applicable Apps
+- Add/Remove the values that are applicable to your ORG. **_Do Not Remove 'System' unless you dont want to use that functionality_**
 
 You have now successfully installed and configured the ScheduledMaintenanceComponent in your Salesforce developer org. Now all you have to do is add the object tab to a app of your choice and start creating records. 
