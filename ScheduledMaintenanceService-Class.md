@@ -1,5 +1,3 @@
-# Scheduled Maintenance Service
-
 ## Overview
 The `ScheduledMaintenanceService` class is designed to manage and retrieve scheduled maintenance records within a Salesforce application. This service provides methods to fetch active scheduled maintenances for a specified application context and to retrieve an application ID based on its developer name.
 
