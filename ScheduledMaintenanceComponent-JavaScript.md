@@ -1,5 +1,3 @@
-# Scheduled Maintenance Component
-
 ## Overview
 The `ScheduledMaintenanceComponent` is a Lightning Web Component (LWC) that manages and displays scheduled maintenance alerts within a Salesforce application. This component interacts with Apex methods to fetch maintenance data and handles the display logic, including modals and navigation.
 
