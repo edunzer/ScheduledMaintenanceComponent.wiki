@@ -8,4 +8,4 @@ Key features include dynamic updates of maintenance information at specified int
 
 The component enhances user experience by providing timely alerts and essential information about maintenance activities, ensuring users are informed about potential disruptions. This can be done before the actual maintenance time if you want using the `Alert Buffer` field.
 
-![Modal Popup Example](./img/Screenshot%202024-05-21%20155756.png)
+![Modal Popup Example](https://github.com/edunzer/ScheduledMaintenanceComponent/blob/main/img/Screenshot%202024-05-21%20155756.png)
