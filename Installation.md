@@ -7,10 +7,9 @@
 **2. Authorize Your Salesforce Org in vscode:**
 >     sfdx force:auth:web:login -a DevOrg
 
-**3. Modify and Deploy LWC Components:**
+**3. Modify LWC Components:**
 - Before deploying you will want to change the `developerName` value in the scheduledMainteanceComponent.js file to the developer name of the app you want to default users to. Located on line 136.
-- Then you will also want to change the button `label` in the scheduledMaintenanecComponent.html file so that apps name. Located on line 61.
->     sfdx force:source:deploy -p force-app/main/default/lwc
+- Then you will also want to change the button `label` in the scheduledMaintenanecComponent.html file to that apps name. Located on line 61.
 
 **5. Deploy Project to ORG:**
 >     sf project deploy start -d force-app
