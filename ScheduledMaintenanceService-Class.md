@@ -33,8 +33,7 @@ Retrieves active scheduled maintenances for a specified application context.
 - Handles exceptions gracefully and returns an empty list if an error occurs.
 
 **Example Usage:**
-```apex
-List<Object> maintenances = ScheduledMaintenanceService.getActiveScheduledMaintenances('CRM');
+`List<Object> maintenances = ScheduledMaintenanceService.getActiveScheduledMaintenances('CRM');`
 
 ---
 
