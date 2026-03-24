@@ -1,46 +1,47 @@
 ## Overview
-The HTML template for the `ScheduledMaintenanceComponent` is responsible for the visual representation of scheduled maintenance alerts within a Salesforce application. It uses Lightning Web Components (LWC) to render modals, accordions, and badges based on the state managed in the JavaScript code.
+
+The HTML template for the `ScheduledMaintenanceComponent` defines the visual structure and dynamic rendering of scheduled maintenance alerts in Salesforce using Lightning Web Components (LWC). It displays modals, accordions, and badges based on the component's state managed in the JavaScript file.
 
 ## Structure
 
 ### Modal Dialog
 
-- **Modal Container**: Wraps the entire modal content.
-  - **Header**: Contains the modal title and a close button if the modal is dismissible and not fully locked.
-  - **Content**: Displays scheduled maintenance details in an accordion format if `isInMaintenance` is true, otherwise shows maintenance details in separate blocks.
-  - **Footer**: Contains action buttons for navigation or dismissing the modal based on its dismissible status.
+- **Modal Container**: Encloses all modal content.
+  - **Header**: Shows the modal title and, if allowed, a close button.
+  - **Content**: Displays maintenance details using an accordion when `isInMaintenance` is true, or as separate blocks otherwise.
+  - **Footer**: Contains navigation and dismiss buttons, conditionally rendered.
 
-### Properties
+### Key Properties
 
-- `isModalOpen`: Controls the visibility of the modal.
-- `isDismissible`: Determines if the modal can be dismissed.
-- `isFullLock`: Indicates if the application is fully locked due to maintenance.
-- `title`: The title of the modal.
-- `isInMaintenance`: Indicates if one of the records is in the maintenance window.
-- `activeSectionName`: Stores the name of the active section in the accordion.
-- `scheduledMaintenances`: The list of scheduled maintenance records.
+- `isModalOpen`: Controls modal visibility.
+- `isDismissible`: Determines if the modal can be closed by the user.
+- `isFullLock`: Indicates if the app is fully locked for maintenance.
+- `title`: Modal title.
+- `isInMaintenance`: True if any record is currently in a maintenance window.
+- `activeSectionName`: Tracks the open section in the accordion.
+- `scheduledMaintenances`: Array of maintenance records to display.
 
 ## Elements
 
-- **Section**: Represents the modal dialog with ARIA roles for accessibility.
+- **Section**: The modal dialog, with ARIA roles for accessibility.
   - **Header**:
-    - **Close Button**: Conditional rendering based on `isDismissible` and `isFullLock`. Uses `lightning-icon` for the close icon.
-    - **Title**: Displays the modal title.
-    - **Warning Badge**: Shown if the app is not dismissible.
+    - **Close Button**: Shown if `isDismissible` and not `isFullLock`. Uses `lightning-icon`.
+    - **Title**: Displays the value of `title`.
+    - **Warning Badge**: Shown if the modal is not dismissible.
   - **Content**:
-    - **Accordion**: Renders maintenance records in an accordion format if `isInMaintenance` is true.
-    - **Blocks**: Renders maintenance records in separate blocks if `isInMaintenance` is false.
+    - **Accordion**: Renders maintenance records in an accordion if `isInMaintenance` is true.
+    - **Blocks**: Renders each maintenance record in a separate block if not in maintenance.
   - **Footer**:
-    - **Navigate Button**: Allows navigation to another app if the modal is not fully locked and not dismissible.
-    - **Dismiss Button**: Allows dismissing the modal if it is dismissible and not fully locked.
+    - **Navigate Button**: Shown if navigation is allowed (not fully locked and not dismissible).
+    - **Dismiss Button**: Shown if the modal is dismissible and not fully locked.
 
 ## Conditional Rendering
 
 - **Modal Visibility**: Controlled by `isModalOpen`.
-- **Close Button and Dismiss Button**: Rendered based on `isDismissible` and `isFullLock`.
-- **Accordion vs. Blocks**: Rendered based on the `isInMaintenance` state.
-- **Badges**: Rendered based on the `Dismissible__c` property of each maintenance record.
+- **Close and Dismiss Buttons**: Rendered based on `isDismissible` and `isFullLock`.
+- **Accordion vs. Blocks**: Determined by `isInMaintenance`.
+- **Badges**: Rendered for each record based on its `Dismissible__c` property.
 
 ## Usage
 
-The template works in tandem with the JavaScript code to display scheduled maintenance alerts dynamically. It ensures that the UI updates based on the current maintenance state and user interactions.
+The template works with the component's JavaScript to dynamically display and update maintenance alerts. It ensures the UI reflects the current maintenance state and responds to user actions in real time.
