@@ -1,43 +1,124 @@
-## Overview
-The `ScheduledMaintenanceComponent` is a Lightning Web Component (LWC) that manages and displays scheduled maintenance alerts within a Salesforce application. This component interacts with Apex methods to fetch maintenance data and handles the display logic, including modals and navigation.
+# ScheduledMaintenanceComponent.js — Lightning Web Component (LWC)
+
+This file contains the logic for the `ScheduledMaintenanceComponent`, which manages and displays scheduled maintenance alerts in Salesforce. It interacts with Apex methods, handles modal display, manages alert dismissal, and supports navigation and localization.
+
+---
 
 ## Properties
 
-- `@track scheduledMaintenances`: Tracks the state of maintenance records.
-- `@track appId`: Stores the App ID for navigation.
-- `@track isModalOpen`: Controls the visibility of the modal.
-- `@track isDismissible`: Determines if the modal can be dismissed.
-- `@track isSystemMaintenance`: Indicates if there's an active system-wide maintenance.
-- `@track isInMaintenance`: Indicates if one of the records is in the maintenance window.
-- `@track isFullLock`: Indicates if the application is fully locked due to maintenance.
-- `@api title`: Public property for the modal title, default is 'Scheduled Maintenance Alert'.
+- `scheduledMaintenances`: Array of all maintenance records to display.
+- `inProgressMaintenances`: Array of maintenance records currently in progress.
+- `upcomingMaintenances`: Array of upcoming maintenance records.
+- `appId`: App ID for navigation.
+- `isModalOpen`: Controls modal visibility.
+- `isDismissible`: Determines if the modal can be dismissed.
+- `isSystemMaintenance`: True if there is an active system-wide maintenance.
+- `isInMaintenance`: True if any record is currently in a maintenance window.
+- `isFullLock`: True if the application is fully locked due to maintenance.
+- `@api title`: Public property for the modal title (default: 'Scheduled Maintenance Alert').
 - `@api currentAppContext`: Public property for application context.
-- `@track activeSectionName`: Stores the name of the active section in the accordion.
+- `activeSectionName`: Tracks the active section in the accordion.
+- `userTimeZone`: User's timezone for date formatting.
+- `userLocale`: User's locale for date formatting.
+- `intervalId`: Stores the interval timer ID for periodic refresh.
+- `isAdmin`: True if the current user is a system administrator.
+- `profileName`: Stores the user's profile name.
 
-## Methods
+---
 
-- `connectedCallback`: Lifecycle hook that's called after the component is inserted into the DOM. It initiates fetching of the App ID and scheduled maintenances, and sets up intervals for periodic data fetching.
+## Lifecycle Methods
 
-- `disconnectedCallback`: Lifecycle hook that's called when the component is removed from the DOM. Clears any active intervals.
+- **connectedCallback**:  
+  - Fetches the App ID for navigation.
+  - Fetches the user's profile name to determine admin status.
+  - Fetches the user's locale and timezone.
+  - Initiates the first fetch of scheduled maintenances and sets up periodic refresh intervals.
 
-- `fetchScheduledMaintenances`: Fetches scheduled maintenances from the Apex method `getActiveScheduledMaintenances`. Logs the fetch time and processes the fetched data.
+- **disconnectedCallback**:  
+  - Clears any active interval timers when the component is destroyed.
 
-- `processScheduledMaintenances`: Processes the fetched scheduled maintenances by filtering, formatting, and setting properties for display. Updates maintenance status indicators and modal visibility based on the processed data.
+---
 
-- `setupIntervals`: Sets up intervals to periodically fetch scheduled maintenance data. The intervals adjust based on elapsed time to balance data freshness and performance.
+## Core Methods
 
-- `updateDismissibleStatus`: Updates the dismissible status of the modal based on current maintenance conditions and system admin rights.
+- **fetchScheduledMaintenances**:  
+  Calls the Apex method to retrieve active scheduled maintenances for the current app context, then processes and displays them.
 
-- `calculateDismissible`: Determines if a maintenance record is dismissible based on its start and end times relative to the current time.
+- **processScheduledMaintenances(data, now)**:  
+  - Formats and splits records into `inProgressMaintenances` and `upcomingMaintenances`.
+  - Sets modal and lock status based on maintenance state.
+  - Updates the modal title and visibility.
 
-- `fetchAppId`: Fetches the App ID using the Apex method `getAppIdByDeveloperName` for navigation purposes.
+- **setupIntervals**:  
+  - Sets up periodic data refresh: every 5 minutes for the first 30 minutes, then every 30 minutes.
 
-- `navigateToApp`: Navigates to another app based on the fetched App ID. Logs an error if the App ID is not found.
+- **updateDismissibleStatus**:  
+  - Determines if the modal should be dismissible or fully locked based on current maintenance records and user status.
 
-- `dismissAllRecords`: Dismisses all maintenance records by updating their last dismissed date in local storage and closing the modal.
+- **calculateDismissible(record, now)**:  
+  - Returns `false` if the record is in progress and not dismissible; otherwise, returns `true` if before start or dismissible.
 
-- `shouldShowAlert`: Determines if an alert should be shown based on its timing and dismissibility status.
+- **fetchAppId**:  
+  - Fetches the App ID for navigation using the Apex method and a developer name (default: 'Welcome').
 
-- `frequencyAllowsAlert`: Checks if a maintenance alert should be repeated based on its alert frequency and the last dismissal date.
+- **navigateToApp**:  
+  - Navigates to another app using the fetched App ID.
 
-- `formatDateTime`: Formats date and time strings for display in the component.
+- **dismissAllRecords**:  
+  - Dismisses all visible maintenance records by updating their last dismissed date in local storage and closes the modal.
+
+- **shouldShowAlert(record, currentDate)**:  
+  - Determines if an alert should be shown based on timing, dismissibility, and local storage dismissal history.
+
+- **frequencyAllowsAlert(frequency, lastDismissed, currentDate)**:  
+  - Controls alert repetition based on frequency (`Every Visit`, `Daily`, `Weekly`).
+
+- **formatDateTimeLocal(dateTime, locale, timeZone)**:  
+  - Formats date/time strings for display in the user's local timezone and locale.
+
+- **parseUTCDate(dateString)**:  
+  - Parses a date string as UTC.
+
+---
+
+## Dismissal and Frequency Logic
+
+- Dismissals are tracked per record in local storage under the key `scheduledMaintenance_dismissed`.
+- Dismissal frequency is controlled by the `Alert_Frequency__c` field:
+  - **Every Visit**: Always shows unless dismissed in the same session.
+  - **Daily**: Shows once per day.
+  - **Weekly**: Shows once per week.
+
+---
+
+## Localization
+
+- Dates and times are formatted using the user's Salesforce locale and timezone if available, otherwise browser defaults.
+
+---
+
+## Admin and Locking Behavior
+
+- If the user is a System Administrator, additional admin views or controls may be shown (handled in the HTML template).
+- If a maintenance record is in progress, applies to 'System', and is not dismissible, the modal is fully locked and cannot be dismissed.
+
+---
+
+## Example Usage
+
+This component is typically placed on Lightning record pages or Experience Cloud pages. It will automatically display alerts and block access as configured by the maintenance records.
+
+---
+
+## Related Files
+
+- **Apex Controller:** `ScheduledMaintenanceService.cls`
+- **HTML Template:** `scheduledMaintenanceComponent.html`
+- **Meta Configuration:** `scheduledMaintenanceComponent.js-meta.xml`
+
+---
+
+## Code Reference
+
+> See the full implementation in  
+> `force-app/main/default/lwc/scheduledMaintenanceComponent/scheduledMaintenanceComponent.js`
