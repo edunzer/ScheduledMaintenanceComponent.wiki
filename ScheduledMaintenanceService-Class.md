@@ -1,48 +1,66 @@
 ## Overview
-The `ScheduledMaintenanceService` class is designed to manage and retrieve scheduled maintenance records within a Salesforce application. This service provides methods to fetch active scheduled maintenances for a specified application context and to retrieve an application ID based on its developer name.
+
+The `ScheduledMaintenanceService` Apex class manages and retrieves scheduled maintenance records for Salesforce applications. It exposes methods for Lightning Web Components (LWC) and Aura to fetch active maintenances for a given app context and to look up an app's durable ID by its developer name.
+
+---
 
 ## Methods
+
 ### getActiveScheduledMaintenances
-This method retrieves active scheduled maintenances applicable to the specified application context.
 
-**Signature**:
+Retrieves active scheduled maintenances for a specified application context.
+
+**Signature:**
 - `@AuraEnabled(cacheable=false)`
-- `public static List<Scheduled_Maintenance__c> getActiveScheduledMaintenances(String appContext)`
+- `public static List<Object> getActiveScheduledMaintenances(String appContext)`
 
-**Parameters**:
-- `appContext`: A `String` representing the application context for which the scheduled maintenances are to be retrieved. If no context is provided, it defaults to the 'System' context.
+**Parameters:**
+- `appContext` (`String`): The application context (e.g., app name or 'System'). If not provided, defaults to 'System'.
 
-**Returns**:
-- A list of active `Scheduled_Maintenance__c` records.
+**Returns:**
+- A list of maps representing active `Scheduled_Maintenance__c` records, with date fields formatted as UTC ISO strings for LWC compatibility.
 
-**Details**:
+**Details:**
 - Captures the current date and time.
-- Initializes a filter list with 'System' as the default filter.
-- Adds the provided app context to the filter list if it is not null or empty.
-- Constructs a SOQL query string to fetch active scheduled maintenance records that fall within the current date and time and match the specified app contexts.
-- Executes the query and returns the list of scheduled maintenance records.
+- Builds a filter list including 'System' and the provided app context.
+- Escapes filter values to prevent SOQL injection.
+- Constructs a dynamic SOQL query to fetch scheduled maintenance records:
+  - Status must be 'Scheduled'.
+  - Start and end times must include the current time.
+  - `Applicable_Apps__c` must include one of the filter values.
+- Orders results by start date.
+- Converts date fields to UTC ISO strings for client-side formatting.
+- Handles exceptions gracefully and returns an empty list if an error occurs.
 
-**Example Usage**:
-This method can be used to fetch active maintenance records for a specific application context by passing the context name as a parameter.
+**Example Usage:**
+```apex
+List<Object> maintenances = ScheduledMaintenanceService.getActiveScheduledMaintenances('CRM');
+
+---
 
 ### getAppIdByDeveloperName
-This method retrieves the application ID based on the developer name specified.
 
-**Signature**:
+Retrieves the durable ID of an app based on its developer name.
+
+**Signature:**
 - `@AuraEnabled(cacheable=true)`
 - `public static String getAppIdByDeveloperName(String developerName)`
 
-**Parameters**:
-- `developerName`: A `String` representing the developer name of the application.
+**Parameters:**
+- `developerName` (`String`): The developer name of the Salesforce app.
 
-**Returns**:
-- The durable ID of the application if found; otherwise, `null`.
+**Returns:**
+- The durable ID (`String`) of the app if found, otherwise `null`.
 
-**Details**:
+**Details:**
+- Queries the `AppDefinition` object for a matching developer name.
+- Returns the durable ID of the first matching app.
+- Returns `null` if no match is found.
 
-- Queries the `AppDefinition` object to find an application by its developer name, limited to one result.
-- Returns the durable ID of the found application.
-- Returns `null` if no matching application is found.
+**Example Usage:**
+`String appId = ScheduledMaintenanceService.getAppIdByDeveloperName('MyCustomApp');`
 
-**Example Usage**:
-This method can be used to fetch the durable ID of an application by providing the developer name of the application.
+**Additional Notes**
+* The service is designed for use with Lightning Web Components and supports dynamic, context-aware maintenance alerting.
+* Date fields are formatted for easy consumption and display in LWC, supporting locale-aware rendering on the client side.
+* The SOQL query is dynamically constructed and protected against injection by escaping filter values.
